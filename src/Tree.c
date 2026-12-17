@@ -13,9 +13,8 @@ Tree CreateTree(int i) {
 
 Tree by_edge() {
     Tree t = NULL;
-    TNode *p, *tmp;
-    Queue q = InitQueue();
-    char a, b;
+    TNode *p, *tmp, *s[256][2] = {{NULL, NULL}};
+    unsigned char a, b;
     a = getchar();
     b = getchar();
     while (b != '#') {
@@ -25,26 +24,17 @@ Tree by_edge() {
         tmp->nextbro = NULL;
         if (a == '#') t = tmp;
         else {
-            Front(q, &p);
-            while (p->c != a) {
-                DeQueue(q, &p);
-                Front(q, &p);
-            }
-            if (!p->firstchild)
-                p->firstchild = tmp;
-            else {
-                p = p->firstchild;
-                while (p->nextbro)
-                    p = p->nextbro;
-                p->nextbro = tmp;
-            }
+            p = s[a][1];
+            if (p == s[a][0]) p->firstchild = tmp;
+            else p->nextbro = tmp;
+            s[a][1] = tmp;
         }
-        EnQueue(q, tmp);
+        s[b][0] = tmp;
+        s[b][1] = tmp;
         getchar();
         a = getchar();
         b = getchar();
     }
-    DestroyQueue(q);
     return t;
 }
 
