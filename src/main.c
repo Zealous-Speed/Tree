@@ -2,12 +2,23 @@
 #include <stdio.h>
 
 int main(void) {
-    Tree t1 = CreateTree(1);
-    printf("Depth: %d\n", Depth(t1));
-    Tree t2 = CreateTree(2);
-    printf("Depth: %d\n", Depth(t2));
-    DestroyTree(t1);
-    DestroyTree(t2);
+    while (1) {
+        int tri;
+        char flag;
+        printf("请输入建树方式：\n");
+        printf("1. 自上而下，自左至右按边输入；\n");
+        printf("2. 层序按节点和度输入：\n");
+        printf("请输入：");
+        scanf("%d", &tri);
+        getchar();
+        Tree t = CreateTree(tri);
+        printf("Depth = %d;\n\n", Depth(t));
+        DestroyTree(t);
+        printf("按r退出，按其他键继续……\n");
+        scanf(" %c", &flag);
+        if (flag == 'r')
+            break;
+    }
     return 0;
 }
 

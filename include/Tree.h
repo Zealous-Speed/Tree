@@ -9,8 +9,8 @@ typedef struct TNode {
 } *Tree, TNode;
 
 Tree CreateTree(int i);
-Tree byedge();
-Tree bylevel();
+Tree by_edge();
+Tree by_level();
 int Depth(Tree t);
 void DestroyTree(Tree t);
 

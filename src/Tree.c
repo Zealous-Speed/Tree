@@ -5,17 +5,17 @@
 
 Tree CreateTree(int i) {
     Tree t = NULL;
-    if (i == 1) t = byedge();
-    else if (i == 2) t = bylevel();
+    if (i == 1) t = by_edge();
+    else if (i == 2) t = by_level();
     else printf("Error! Please input an integer in 1 or 2.\n");
     return t;
 }
 
-Tree byedge() {
+Tree by_edge() {
     Tree t = NULL;
     TNode *p, *tmp;
     Queue q = InitQueue();
-    char a, b, c;
+    char a, b;
     a = getchar();
     b = getchar();
     while (b != '#') {
@@ -40,7 +40,7 @@ Tree byedge() {
             }
         }
         EnQueue(q, tmp);
-        c = getchar();
+        getchar();
         a = getchar();
         b = getchar();
     }
@@ -48,29 +48,25 @@ Tree byedge() {
     return t;
 }
 
-Tree bylevel() {
+Tree by_level() {
     Tree t = NULL;
     TNode *p, *tmp;
     Queue q = InitQueue();
-    char c, flag;
-    int degree, old = -1;
-    getchar();
-    scanf("%c %d", &c, &degree);
-    flag = getchar();
+    char c;
+    int degree;
+    scanf(" %c %d", &c, &degree);
     tmp = (TNode *) malloc(sizeof(TNode));
     tmp->c = c;
     tmp->firstchild = NULL;
     tmp->nextbro = NULL;
     tmp->degree = degree;
-    if (old == -1) {
-        t = tmp;
-        EnQueue(q, tmp);
-    }
+    t = tmp;
+    EnQueue(q, tmp);
     while (!empty_q(q)) {
         DeQueue(q, &p);
         int num = p->degree;
-        for (int i = 0; i < num; i ++) {
-            scanf("%c %d", &c, &degree);
+        for (int i = 0; i < num; i++) {
+            scanf(" %c %d", &c, &degree);
             tmp = (TNode *) malloc(sizeof(TNode));
             tmp->c = c;
             tmp->firstchild = NULL;
@@ -87,7 +83,6 @@ Tree bylevel() {
                 p = p->nextbro;
             }
             EnQueue(q, tmp);
-            getchar();
         }
     }
     DestroyQueue(q);
